@@ -1,0 +1,62 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin:0; display:flex; justify-content:center; align-items:center;
+    min-height:100vh; background:linear-gradient(to right,#74ebd5,#ACB6E5); transition: background 1s;
+}
+body.dark-mode { background: linear-gradient(to right,#2c3e50,#34495e); color:white; }
+
+.container {
+    background: rgba(255,255,255,0.95);
+    padding:2rem;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+    width:480px;
+    max-width:95%;
+}
+
+h1{ font-size:2rem; margin-bottom:1rem; }
+
+.input-section{ margin-bottom:1rem; }
+input{
+    width:60%;
+    padding:0.5rem;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:1rem;
+}
+button{
+    padding:0.5rem 1rem;
+    margin:0.2rem;
+    background:#4a90e2;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+button:hover{ background:#357ABD; }
+
+#result, #featureDisplay{ margin-top:1rem; }
+.weather-box{
+    margin-top:10px; padding:15px; border-radius:15px; color:white; font-weight:bold;
+}
+.clear{background:#4caf50;}
+.clouds{background:#ffb74d;}
+.rain{background:#2196f3;}
+
+.forecast-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-top:15px; }
+.forecast-card{ background:#f0f0f0; border-radius:10px; padding:10px; text-align:center; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+
+#featureDisplay canvas{ margin-top:15px; max-width:100%; height:auto; }
+
+.rain-drop{
+    position:absolute;width:2px;height:10px;background:#00f;
+    top:-10px; animation:fall 1s linear infinite; z-index:0;
+}
+@keyframes fall{ to{ transform: translateY(100vh); } }
+
+@media screen and (max-width:500px){
+    .container{width:95%; padding:1rem;}
+    input{width:100%; margin-bottom:0.5rem;}
+}
